@@ -30,6 +30,8 @@ src/
   prepare_data.py    # veri setlerini birleştirme ve train/val/test bölme
   augment_train.py   # eğitim setini çevrimdışı 3x artırma
   gradcam.py         # tahmin + Grad-CAM ısı haritası
+notebooks/
+  evaluate.ipynb     # Colab: test ölçümü, veri sızıntısı analizi, Grad-CAM örnekleri
 requirements.txt
 ```
 
@@ -48,6 +50,11 @@ cd src && python augment_train.py --train ../data/Final_Dataset/train --factor 3
 python gradcam.py --model MedScan_B4.pt --image ornek.png --target COVID --mask
 ```
 
+Değerlendirme ve sızıntı analizi için `notebooks/evaluate.ipynb` dosyasını Colab'da açıp
+ayarlar hücresindeki yolları düzenleyerek çalıştırın. Not defteri test setini ölçer, eğitim ve test
+arasında aynı ya da çok benzer röntgenleri perceptual hash ile bulur ve modeli bu görüntüler
+çıkarılmış temiz test setinde yeniden ölçer.
+
 Sınıf sırası: `0 = NORMAL`, `1 = PNEUMONIA`, `2 = COVID`.
 
 ## Notlar ve bilinen sınırlamalar
@@ -56,8 +63,8 @@ Sınıf sırası: `0 = NORMAL`, `1 = PNEUMONIA`, `2 = COVID`.
   eğitilmiş ağırlıklar (~71 MB) boyut nedeniyle eklenmedi.
 - **Olası veri sızıntısı:** COVID-19 Radiography Database'in Normal ve Viral Pneumonia görüntülerinin bir kısmı
   Chest X-Ray (Pneumonia) veri setinden alınmıştır. İki set birleştirildiği için aynı görüntü hem eğitim hem test
-  setine düşmüş olabilir; bu yüzden test sonuçları iyimser çıkabilir. Bir sonraki adım, birleştirmeden önce
-  yinelenen görüntüleri (ör. perceptual hash ile) ayıklamaktır.
+  setine düşmüş olabilir; bu yüzden test sonuçları iyimser çıkabilir. `notebooks/evaluate.ipynb` bu
+  görüntüleri perceptual hash ile bulup temiz test setinde ayrıca ölçüm yapar.
 - EfficientNet-B4'ün özgün çözünürlüğü 380×380'dir; hız için 224×224 kullanıldı.
 - Eğitimde CLAHE uygulanırken `gradcam.py` notebook'taki çıkarım adımını izler (yalnızca yeniden boyutlandırma + ImageNet normalizasyonu).
 - Bu proje eğitim amaçlıdır; **tıbbi tanı için kullanılamaz.**
