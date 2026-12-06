@@ -1,0 +1,11 @@
+torch
+torchvision
+timm
+albumentations
+opencv-python
+split-folders
+tqdm
+grad-cam
+matplotlib
+numpy
+pillow

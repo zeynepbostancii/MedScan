@@ -1,0 +1,10 @@
+# Veri ve model ağırlıkları repoya eklenmez
+data/
+*.pt
+*.pth
+*.png
+*.jpg
+*.jpeg
+!docs/*.png
+__pycache__/
+.ipynb_checkpoints/
